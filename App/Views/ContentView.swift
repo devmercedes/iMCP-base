@@ -103,7 +103,7 @@ struct ContentView: View {
                     openSettings()
                 }
 
-                MenuButton("About iMCP", isMenuPresented: $isMenuPresented) {
+                MenuButton("About iMCP-base", isMenuPresented: $isMenuPresented) {
                     aboutWindowController.showWindow(nil)
                     NSApp.activate(ignoringOtherApps: true)
                 }
