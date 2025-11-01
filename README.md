@@ -1,9 +1,3 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="Assets/hero-light.svg">
-  <img alt="iMCP">
-</picture>
-
 iMCP is a macOS app for connecting your digital life with AI.
 It works with [Claude Desktop][claude-app]
 and a [growing list of clients][mcp-clients] that support the
@@ -69,13 +63,6 @@ and a [growing list of clients][mcp-clients] that support the
 
 First, [download the iMCP app](https://iMCP.app/download)
 (requires macOS 15.3 or later).
-
-Or, if you have [Homebrew](https://brew.sh) installed,
-you can run the following command:
-
-```console
-brew install --cask mattt/tap/iMCP
-```
 
 <img align="right" width="344" src="/Assets/imcp-screenshot-first-launch.png" alt="Screenshot of iMCP on first launch" />
 
@@ -217,8 +204,6 @@ Both advertise a service with type "\_mcp.\_tcp" and domain "local".
 Requests from MCP clients are read by the CLI from `stdin`
 and relayed to the app;
 responses from the app are received by the CLI and written to `stdout`.
-See [`StdioProxy`](https://github.com/mattt/iMCP/blob/8cf9d250286288b06bf5d3dda78f5905ad0d7729/CLI/main.swift#L47)
-for implementation details.
 
 For this project, we created what became
 [the official Swift SDK][swift-sdk]
@@ -256,16 +241,6 @@ The tools provided by iMCP return results as
 For example,
 the `fetchContacts` tool uses the [Contacts framework][contacts-framework],
 which represents people and organizations with the [`CNContact`][cncontact] type.
-Here's how an object of that type is encoded as JSON-LD:
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Mattt",
-  "url": "https://mat.tt"
-}
-```
 
 [Schema.org][schema.org] provides standard vocabularies for
 people, postal addresses, events, and many other objects we want to represent.
@@ -318,47 +293,7 @@ Here's how to connect it to iMCP:
    - Paste the copied iMCP server command
    - Click "Add Server"
 
-<br clear="all">
-
-## Acknowledgments
-
-- [Justin Spahr-Summers](https://jspahrsummers.com/)
-  ([@jspahrsummers](https://github.com/jspahrsummers)),
-  David Soria Parra
-  ([@dsp-ant](https://github.com/dsp-ant)), and
-  Ashwin Bhat
-  ([@ashwin-ant](https://github.com/ashwin-ant))
-  for their work on MCP.
-- [Christopher Sardegna](https://chrissardegna.com)
-  ([@ReagentX](https://github.com/ReagentX))
-  for reverse-engineering the `typedstream` format
-  used by the Messages app.
-
 ## License
 
 This project is available under the MIT license.
 See the LICENSE file for more info.
-
-## Legal
-
-iMessage® is a registered trademark of Apple Inc.
-This project is not affiliated with, endorsed, or sponsored by Apple Inc.
-
-[app-sandbox]: https://developer.apple.com/documentation/security/app-sandbox
-[bonjour]: https://developer.apple.com/bonjour/
-[claude-app]: https://claude.ai/download
-[companion]: https://github.com/mattt/Companion
-[companion-download]: https://github.com/mattt/Companion/releases/latest/download/Companion.zip
-[contacts-framework]: https://developer.apple.com/documentation/contacts
-[cncontact]: https://developer.apple.com/documentation/contacts/cncontact
-[imessage-exporter]: https://github.com/ReagentX/imessage-exporter
-[json-ld]: https://json-ld.org
-[madrid]: https://github.com/mattt/Madrid
-[mcp]: https://modelcontextprotocol.io/introduction
-[mcp-clients]: https://modelcontextprotocol.io/clients
-[mcp-transports]: https://modelcontextprotocol.io/docs/concepts/architecture#transport-layer
-[nsopenpanel]: https://developer.apple.com/documentation/appkit/nsopenpanel
-[ontology]: https://github.com/mattt/Ontology
-[schema.org]: https://schema.org
-[swift-sdk]: https://github.com/modelcontextprotocol/swift-sdk
-[typedstream-blog-post]: https://chrissardegna.com/blog/reverse-engineering-apples-typedstream-format/
